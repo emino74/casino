@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Casino (Spielgeld)</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    color: gold;
+}
+
+#slots {
+    font-size: 70px;
+    margin: 30px;
+}
+
+button {
+    font-size: 20px;
+    padding: 10px 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Demo Casino</h1>
+<p>Nur mit Spielgeld – kein Echtgeld.</p>
+
+<h2>Chips: <span id="coins">1000</span></h2>
+
+<div id="slots">🍒 🍋 ⭐</div>
+
+<button onclick="spin()">Drehen (10 Chips)</button>
+
+<script>
+let coins = 1000;
+const symbols = ["🍒", "🍋", "⭐", "💎", "7️⃣"];
+
+function spin() {
+    if (coins < 10) {
+        alert("Du hast keine Chips mehr!");
+        return;
+    }
+
+    coins -= 10;
+
+    let a = symbols[Math.floor(Math.random() * symbols.length)];
+    let b = symbols[Math.floor(Math.random() * symbols.length)];
+    let c = symbols[Math.floor(Math.random() * symbols.length)];
+
+    document.getElementById("slots").innerHTML = a + " " + b + " " + c;
+
+    if (a === b && b === c) {
+        coins += 100;
+        alert("🎉 Jackpot! +100 Chips");
+    }
+
+    document.getElementById("coins").innerHTML = coins;
+}
+</script>
+
+</body>
+</html>
